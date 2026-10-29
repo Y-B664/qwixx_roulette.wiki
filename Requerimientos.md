@@ -1,1 +1,4 @@
-.| NRO | Descripción | Usuario funcional | Email |
+| NRO | Descripción | Usuario funcional | Email |
+|-|-|-|-|
+
+| RQ01 | El sistema debe mostrar una pantalla principal con un botón de jugar. Al hacer clic inicia el juego  | Andres Plazas | andresf-plazasr@unilibre.edu.co |
