@@ -33,3 +33,14 @@
 | RQ019 | El sistema permitirá que el jugador bloquee (icono candado) o marque como completada una fila si cumple estas condiciones al mismo tiempo:1. El jugador marcó la última casilla, es decir, el 12 en las dos primeras filas o el 2 en las dos últimas.2. El jugador dentro de esa fila marcó 5 números en total.         | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
 | RQ020 | El sistema deberá deshabilitar y bloquear completamente una fila cuando el jugador o Bot tachen el candado, impidiendo que se anoten más puntos en esa fila por el resto de la partida        | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
 
+### Power-up
+| NRO | Descripción | Usuarios funcionales | Email |
+|-|-|-|-|
+| RQ021 |El sistema deberá validar que el usuario cumple las reglas del comodín. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ022 |El sistema ofrecerá al usuario distintos comodines como: "Pi" o "Sin ley" entre otros. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ023 |El sistema deberá permitir al usuario utilizar un "Power up" antes de girar la ruleta. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ024 |El sistema deberá colocar a disposición del jugador un icono de tienda. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ025 |El sistema deberá permitir que el jugador al inicio de cada ronda pueda comprar un máximo de dos comodines con los puntos que tenga hasta ese momento.| Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ026 |El sistema deberá descontar los puntos y agregar los comodines al stack de powerUps del jugador.| Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ027 |El sistema deberá bloquear el uso de los comodines comprados para esa ronda y deberá desbloquearlos en la siguiente. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ028 |El sistema le dará de manera aleatoria un PowerUp inicial. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co |
