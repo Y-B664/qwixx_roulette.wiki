@@ -1,3 +1,7 @@
+# Diagrama de clases
+Así es como se ve el diagrama del proyecto. Hay partes del diseño que son de forma inicial, y cuando se vayan a desarrollar las fases que siguen, se verificará si el diseño planteado es adecuado.
+Se utilizó Mermaid para crear el diagrama UML. Donde este permite navegar por el diagrama con los controles que se ubican en la parte inferior derecha.
+
 ```mermaid
 classDiagram
 
