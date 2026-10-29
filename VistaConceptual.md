@@ -1,4 +1,3 @@
-```mermaid
 classDiagram
 
     namespace datos {
@@ -29,160 +28,158 @@ classDiagram
         class GestorRanking
     }
 
-    namespace gui{
+    namespace gui {
         class VentanaPrincipal
         class VentanaJuego
         class VentanaResultados
     }
 
-   namespace impOperacionesBD{
-
+    namespace impOperacionesBD {
         class GestionConexiones
         class ImpOperacionesRegistro
     }
 
-    namespace operacionesBD{
-        
+    namespace operacionesBD {
         class GenericDAO
     }
 
     class Jugador {
-        -String nombreUsuario
-        -int saldoPuntos
-        -boolean enDeuda
-        -Stack mazoPowerUps
-        -int fallosAcumulados
-        -Carton carton
+        -nombreUsuario: String
+        -saldoPuntos: int
+        -enDeuda: boolean
+        -mazoPowerUps: Stack
+        -fallosAcumulados: int
+        -carton: Carton
     }
 
     class Stack {
-        -List~PowerUp~ powerUps
+        -powerUps: List~PowerUp~
     }
 
     class Bot {
-        -String nivelDificultad
-        +ejecutarTurnoBot()
+        -nivelDificultad: String
+        +ejecutarTurnoBot(): void
     }
 
     class Carton {
-        -List~FilaColor~ filas
-        -int casillasFallos
+        -filas: List~FilaColor~
+        -casillasFallos: int
     }
 
     class FilaColor {
-        -Color color
-        -String tipoOrden
-        -boolean estaBloqueadaGlobal
-        -boolean candadoTachado
+        -color: Color
+        -tipoOrden: String
+        -estaBloqueadaGlobal: boolean
+        -candadoTachado: boolean
     }
 
     class CasillaRuleta {
-        -int valor
-        -Color color
+        -valor: int
+        -color: Color
     }
 
     class Ruleta {
-        -List~CasillaRuleta~ casillas
-        -CasillaRuleta resultadoActual
+        -casillas: List~CasillaRuleta~
+        -resultadoActual: CasillaRuleta
     }
 
     class Apuesta {
-        -String tipo
-        -int monto
-        -String prediccion
+        -tipo: String
+        -monto: int
+        -prediccion: String
     }
 
     class PowerUp {
-        -String nombre
-        -String estadoUso
-        -int costo
-        +aplicarEfecto(carton Carton)
+        -nombre: String
+        -estadoUso: String
+        -costo: int
+        +aplicarEfecto(carton: Carton): void
     }
 
     class Partida {
-        -String estado
-        -int filasCompletadasTotales
-        -boolean apuestaInicialRealizada
+        -estado: String
+        -filasCompletadasTotales: int
+        -apuestaInicialRealizada: boolean
     }
 
     class Ranking {
-        -List~Registro~ registros
+        -registros: List~Registro~
     }
 
     class Registro {
-        -int puesto
-        -String nombre
-        -int puntuacion
-        -TipoPosicion tipoPosicion
+        -puesto: int
+        -nombre: String
+        -puntuacion: int
+        -tipoPosicion: TipoPosicion
     }
 
     class GestorRanking {
-        +validarUsuarioUnico(nombre String)
-        +ordenarDescendente(registros List~Registro~)
+        +validarUsuarioUnico(nombre: String): boolean
+        +ordenarDescendente(registros: List~Registro~): List~Registro~
     }
 
     class Tienda {
-        -Stack cartasDisponibles
-        -Stack catalogoGlobal
+        -cartasDisponibles: Stack
+        -catalogoGlobal: Stack
     }
 
-    class GenericDAO{
+    class GenericDAO {
         <<interface>>
-        +crear()
-        +obtenerTodos()
-        +actualizar()
-        +eliminar()
+        +crear(): void
+        +obtenerTodos(): List
+        +actualizar(): void
+        +eliminar(): void
     }
 
-    class GestionConexiones{
-        +obtenerConexion()
-        +inicializarBD()
+    class GestionConexiones {
+        +obtenerConexion(): Connection
+        +inicializarBD(): void
     }
+
     class ImpOperacionesRegistro {
-
     }
 
     class GestorPartida {
-        +iniciarPartida()
-        +otorgarComodinInicial()
-        +controlarTemporizador()
-        +finalizarPartida()
-        +configurarBot()
-        +calcularPuntajeFinal(jugador Jugador)
-        +evaluarCondicionFin()
+        +iniciarPartida(): Partida
+        +otorgarComodinInicial(): void
+        +controlarTemporizador(): void
+        +finalizarPartida(): void
+        +configurarBot(): void
+        +calcularPuntajeFinal(jugador: Jugador): int
+        +evaluarCondicionFin(): void
     }
 
     class GestorRuleta {
-        +construirRuleta()
-        +girarRuleta()
-        +aplicarReglaCeroVerde()
+        +construirRuleta(): Ruleta
+        +girarRuleta(): CasillaRuleta
+        +aplicarReglaCeroVerde(): void
     }
 
     class GestorApuesta {
-        +hacerApuesta(apuesta Apuesta)
-        +solicitarApuestaInicial()
-        +validarApuesta()
-        +calcularPagoDinamico()
-        +actualizarSaldo()
+        +hacerApuesta(apuesta: Apuesta): void
+        +solicitarApuestaInicial(): Apuesta
+        +validarApuesta(): boolean
+        +calcularPagoDinamico(): int
+        +actualizarSaldo(): void
     }
 
     class GestorJugador {
-        +crearJugador()
-        +confirmarGiro()
+        +crearJugador(): Jugador
+        +confirmarGiro(): void
     }
 
     class GestorCarton {
-        +validarCierreCandado(FilaColor filaColor)
-        +bloquearIzquierda(valor int)
-        +validarMarcacion()
-        +sumarPuntosTotales()
-        +marcarFallo()
+        +validarCierreCandado(filaColor: FilaColor): boolean
+        +bloquearIzquierda(valor: int): void
+        +validarMarcacion(): boolean
+        +sumarPuntosTotales(): int
+        +marcarFallo(): void
     }
 
     class GestorTienda {
-        +generarOfertaAleatoria()
-        +comprarPowerUp(powerUp PowerUp)
-        +abrirTienda()
+        +generarOfertaAleatoria(): List~PowerUp~
+        +comprarPowerUp(powerUp: PowerUp): boolean
+        +abrirTienda(): void
     }
 
     class TipoPosicion {
@@ -203,18 +200,21 @@ classDiagram
 
     %% VISTAS (GUI)
     class VentanaPrincipal {
-        +mostrarMenu()
-        +capturarDatos()
-    }
-    class VentanaJuego {
-        +actualizarTablero()
-        +mostrarTemporizador()
-    }
-    class VentanaResultados {
-        +mostrarGanador()
-        +mostrarRanking()
+        +mostrarMenu(): void
+        +capturarDatos(): void
     }
 
+    class VentanaJuego {
+        +actualizarTablero(): void
+        +mostrarTemporizador(): void
+    }
+
+    class VentanaResultados {
+        +mostrarGanador(): void
+        +mostrarRanking(): void
+    }
+
+    %% Relaciones
     Jugador <|-- Bot : hereda
     Jugador "1" *-- "1" Carton : tiene
     Carton "1" *-- "4" FilaColor : contiene
@@ -232,7 +232,7 @@ classDiagram
     Registro --> TipoPosicion : utiliza
     Tienda "1" o-- "3" PowerUp : ofrece
     Tienda --> Stack : administra cartas
-    
+
     GestorPartida ..> Partida : coordina
     GestorPartida ..> GestorJugador : coordina jugadores
     GestorPartida ..> GestorRuleta : controla giros
@@ -244,25 +244,29 @@ classDiagram
     GestorPartida ..> VentanaPrincipal : controla vista
     GestorPartida ..> VentanaJuego : controla vista
     GestorPartida ..> VentanaResultados : controla vista
+
     GestorRuleta ..> Ruleta : construye y gira
     GestorRuleta ..> CasillaRuleta : utiliza
+
     GestorApuesta ..> Apuesta : valida y calcula
     GestorApuesta ..> Jugador : actualiza saldo
     GestorApuesta ..> Ruleta : consulta resultado
+
     GestorJugador ..> Jugador : crea y coordina
     GestorJugador ..> GestorApuesta : solicita apuestas
     GestorJugador ..> GestorCarton : solicita validaciones
     GestorJugador ..> GestorTienda : solicita compras
     GestorJugador ..> GestorRuleta : confirma giro
+
     GestorTienda ..> Tienda : administra compras
     GestorTienda ..> Jugador : cobra compra
     GestorTienda ..> PowerUp : entrega potenciador
+
     GestorRanking ..> Ranking : administra
     GestorRanking ..> Registro : ordena y valida
+
     GestorCarton ..> Carton : gestiona
     GestorCarton ..> Jugador : registra fallos
+
     GenericDAO <|.. ImpOperacionesRegistro
-    GestorRanking ..>  ImpOperacionesRegistro: administra
-
-
-
+    GestorRanking ..> GenericDAO : administra
