@@ -59,3 +59,22 @@
 | RQ033 |El sistema deberá limitar al Bot de la siguiente manera si está en la dificultad fácil impidiendo que pueda usar power-up, y poniéndole fallos de manera aleatoria así facilitándole la partida al jugador.| Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
 | RQ034 |El sistema deberá limitar al Bot de la siguiente manera si está en la dificultad media limitándolo a que solo pueda usar un power-up.| Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
 | RQ035 |El sistema deberá permitir al Bot si se escoge la dificultad difícil usar hasta 3 power-up y la mayoría de las funciones que pueda hacer el jugador. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+
+### Apuesta
+| NRO | Descripción | Usuarios funcionales | Email |
+|-|-|-|-|
+| RQ036 |El sistema debe exigir al jugador que realice una apuesta, antes de permitir que la ruleta gire y comience la ronda. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ037 |El sistema debe sumar puntos al saldo si la apuesta al saldo fue acertada o restarlos si se perdió. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ038|El sistema debe calcular el pago de las apuestas a números específicos basándose en su frecuencia en la ruleta. Acertar números con menor probabilidad (ej,2 o 12) debe otorgar una cantidad mayor de puntos de casino que acerté números comunes (ej,7). | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ039 |El sistema debe proporcional un menú de opciones antes del giro, permitiendo al jugador elegir el tipo de apuesta que desea realizar, como la de un numero especifico, color (negro o rojo), o la de la condición si sale par o impar.| Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+
+### Partida
+| NRO | Descripción | Usuarios funcionales | Email |
+|-|-|-|-|
+| RQ040 |El sistema deberá poner a disposición del usuario un botón “Finalizar partida” en todo momento dentro de la partida.| Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ041 |En la pantalla final con la puntuación el sistema deberá mostrar dos botones: El primer botón tendrá un temporizador antes de que el usuario pueda darle clic y este será “Continuar”. El segundo botón será “ver Ranking” | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ042 |El sistema deberá indicarle al jugador por medio de una pantalla si perdió (deberá mostrar si el Bot ganó la partida) o ganó la partida. En ambos casos se deberá mostrar su puntuación final y la diferencia de puntos con el ganador. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ043 |El sistema al final de la partida deberá realizar la suma de los puntos y realizar la sustracción de puntos en dado caso que tenga alguna deuda. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ044 |El sistema deberá realizar varias rondas hasta que alguno de los jugadores o entre todos completen 4 filas del cartón. También en caso de que el jugador halla sobrepasado un umbral de deuda o se completen los fallos permitidos, el sistema dará por finalizada la partida. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ045 |El sistema debe asignar e inicializar un saldo de 5 puntos al jugador y Bot, al comienzo de la partida. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ046 |El sistema deberá al inicio de cada partida, seleccionar aleatoriamente 3 comodines, Estos 3 comodines serán los únicos disponibles para ser mostrados y comprados en la tienda durante esa partida. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
