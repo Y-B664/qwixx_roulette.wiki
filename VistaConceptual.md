@@ -1,5 +1,5 @@
+```mermaid
 classDiagram
-
     namespace datos {
         class Jugador
         class Bot
@@ -17,7 +17,6 @@ classDiagram
         class TipoPosicion
         class Color
     }
-
     namespace gestion {
         class GestorPartida
         class GestorJugador
@@ -27,13 +26,9 @@ classDiagram
         class GestorTienda
         class GestorRanking
     }
-
     namespace gui{
         class VentanaPrincipal
-        class VentanaJuego
-        class VentanaResultados
     }
-
     class Jugador {
         -String nombreUsuario
         -int saldoPuntos
@@ -42,78 +37,65 @@ classDiagram
         -int fallosAcumulados
         -Carton carton
     }
-
     class Stack {
         -List~PowerUp~ powerUps
     }
-
     class Bot {
         -String nivelDificultad
         +ejecutarTurnoBot()
     }
-
     class Carton {
         -List~FilaColor~ filas
         -int casillasFallos
     }
-
     class FilaColor {
         -Color color
         -String tipoOrden
         -boolean estaBloqueadaGlobal
         -boolean candadoTachado
+        
+        
     }
-
     class CasillaRuleta {
         -int valor
         -Color color
     }
-
     class Ruleta {
         -List~CasillaRuleta~ casillas
         -CasillaRuleta resultadoActual
     }
-
     class Apuesta {
         -String tipo
         -int monto
         -String prediccion
     }
-
     class PowerUp {
         -String nombre
         -String estadoUso
         -int costo
         +aplicarEfecto(carton Carton)
     }
-
     class Partida {
         -String estado
         -int filasCompletadasTotales
         -boolean apuestaInicialRealizada
     }
-
     class Ranking {
         -List~Registro~ registros
     }
-
     class Registro {
         -int puesto
         -String nombre
         -int puntuacion
         -TipoPosicion tipoPosicion
     }
-
     class GestorRanking {
         +validarUsuarioUnico(nombre String)
         +ordenarDescendente(registros List~Registro~)
     }
-
     class Tienda {
         -Stack cartasDisponibles
-        -List~PowerUp~ catalogoGlobal
     }
-
     class GestorPartida {
         +iniciarPartida()
         +otorgarComodinInicial()
@@ -123,13 +105,11 @@ classDiagram
         +calcularPuntajeFinal(jugador Jugador)
         +evaluarCondicionFin()
     }
-
     class GestorRuleta {
         +construirRuleta()
         +girarRuleta()
         +aplicarReglaCeroVerde()
     }
-
     class GestorApuesta {
         +hacerApuesta(apuesta Apuesta)
         +solicitarApuestaInicial()
@@ -137,12 +117,10 @@ classDiagram
         +calcularPagoDinamico()
         +actualizarSaldo()
     }
-
     class GestorJugador {
         +crearJugador()
         +confirmarGiro()
     }
-
     class GestorCarton {
         +validarCierreCandado(FilaColor filaColor)
         +bloquearIzquierda(valor int)
@@ -150,20 +128,16 @@ classDiagram
         +sumarPuntosTotales()
         +marcarFallo()
     }
-
     class GestorTienda {
-        +generarOfertaAleatoria()
         +comprarPowerUp(powerUp PowerUp)
         +abrirTienda()
     }
-
     class TipoPosicion {
         <<enumeration>>
         ORO
         PLATA
         BRONCE
     }
-
     class Color {
         <<enumeration>>
         AMARILLO
@@ -172,21 +146,6 @@ classDiagram
         ROJO
         NEGRO
     }
-
-    %% VISTAS (GUI)
-    class VentanaPrincipal {
-        +mostrarMenu()
-        +capturarDatos()
-    }
-    class VentanaJuego {
-        +actualizarTablero()
-        +mostrarTemporizador()
-    }
-    class VentanaResultados {
-        +mostrarGanador()
-        +mostrarRanking()
-    }
-
     Jugador <|-- Bot : hereda
     Jugador "1" *-- "1" Carton : tiene
     Carton "1" *-- "4" FilaColor : contiene
@@ -202,40 +161,30 @@ classDiagram
     Partida --> Ranking : actualiza
     Ranking "1" *-- "0..*" Registro : contiene
     Registro --> TipoPosicion : utiliza
-    Tienda "1" o-- "3" PowerUp : ofrece
+    Tienda "1" o-- "0..*" PowerUp : ofrece
     Tienda --> Stack : administra cartas
-    
     GestorPartida ..> Partida : coordina
     GestorPartida ..> GestorJugador : coordina jugadores
     GestorPartida ..> GestorRuleta : controla giros
     GestorPartida ..> GestorApuesta : coordina apuestas
     GestorPartida ..> GestorCarton : consulta puntuaciones
-    GestorPartida ..> GestorTienda : coordina tienda
+    GestorPartida ..> GestorTienda : otorga comodin inicial
     GestorPartida ..> GestorRanking : actualiza ranking
     GestorPartida ..> Bot : configura y controla
-    GestorPartida ..> VentanaPrincipal : controla vista
-    GestorPartida ..> VentanaJuego : controla vista
-    GestorPartida ..> VentanaResultados : controla vista
-    
     GestorRuleta ..> Ruleta : construye y gira
     GestorRuleta ..> CasillaRuleta : utiliza
-    
     GestorApuesta ..> Apuesta : valida y calcula
     GestorApuesta ..> Jugador : actualiza saldo
     GestorApuesta ..> Ruleta : consulta resultado
-    
     GestorJugador ..> Jugador : crea y coordina
     GestorJugador ..> GestorApuesta : solicita apuestas
     GestorJugador ..> GestorCarton : solicita validaciones
     GestorJugador ..> GestorTienda : solicita compras
     GestorJugador ..> GestorRuleta : confirma giro
-    
     GestorTienda ..> Tienda : administra compras
     GestorTienda ..> Jugador : cobra compra
     GestorTienda ..> PowerUp : entrega potenciador
-    
     GestorRanking ..> Ranking : administra
     GestorRanking ..> Registro : ordena y valida
-    
     GestorCarton ..> Carton : gestiona
     GestorCarton ..> Jugador : registra fallos
