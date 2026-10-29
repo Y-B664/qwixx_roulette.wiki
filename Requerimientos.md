@@ -14,6 +14,8 @@
 | RQ07 | El sistema debe generar una ruleta de 37 casillas donde los valores mostrados (del 2 al 12) sigan la probabilidad de dos dados (ej,el 7 se repite en 6 casillas, el 12 y el 2 en 1casilla), Se debe incluir una casilla adicional de "0"    | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
 | RQ08 | El sistema debe permitir de que, si el resultado del giro es el "0" Verde, debe habilitarlo como "comodín", permitiendo al jugador tachar cualquier número disponible en su cartón sin restricción de color     | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
 ### Jugador
+| NRO | Descripción | Usuarios funcionales | Email |
+|-|-|-|-|
 | RQ09 | El sistema debe mostrar un campo obligatorio para que el usuario escriba su "Nombre de usuario", el cual se usara para el ranking     | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
 | RQ010 | El sistema al registrar el nombre debe verificar en la base de datos o en el ranking que no exista un usuario llamado igual.     | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
 | RQ011 | El sistema debe mostrar un mensaje de error Y exigir que se ingrese un nombre diferente para no sobrescribir puntuaciones     | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
