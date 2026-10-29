@@ -35,6 +35,17 @@ classDiagram
         class VentanaResultados
     }
 
+   namespace impOperacionesBD{
+
+        class GestionConexiones
+        class ImpOperacionesRegistro
+    }
+
+    namespace operacionesBD{
+        
+        class GenericDAO
+    }
+
     class Jugador {
         -String nombreUsuario
         -int saldoPuntos
@@ -112,7 +123,23 @@ classDiagram
 
     class Tienda {
         -Stack cartasDisponibles
-        -List~PowerUp~ catalogoGlobal
+        -Stack catalogoGlobal
+    }
+
+    class GenericDAO{
+        <<interface>>
+        +crear()
+        +obtenerTodos()
+        +actualizar()
+        +eliminar()
+    }
+
+    class GestionConexiones{
+        +obtenerConexion()
+        +inicializarBD()
+    }
+    class ImpOperacionesRegistro {
+
     }
 
     class GestorPartida {
@@ -234,3 +261,8 @@ classDiagram
     GestorRanking ..> Registro : ordena y valida
     GestorCarton ..> Carton : gestiona
     GestorCarton ..> Jugador : registra fallos
+    GenericDAO <|.. ImpOperacionesRegistro
+    GestorRanking ..>  ImpOperacionesRegistro: administra
+
+
+
