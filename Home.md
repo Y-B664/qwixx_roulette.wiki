@@ -4,5 +4,10 @@ Este proyecto es un juego que combina la ruleta, la cual encontramos normalmente
 ## Componentes Técnicos
 * Lenguaje Java
 * JDK 25
+---
+## Desarrollado por: 
+* Yudy Vannesa Benavides Ariza (Estudiante)
+* Andres Felipe Plazas Rodriguez (Estudiante) 
+* Asesorado por: Ing. Giovanny Briceño
 
 
