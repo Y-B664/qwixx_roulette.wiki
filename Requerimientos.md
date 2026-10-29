@@ -44,3 +44,9 @@
 | RQ026 |El sistema deberá descontar los puntos y agregar los comodines al stack de powerUps del jugador.| Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
 | RQ027 |El sistema deberá bloquear el uso de los comodines comprados para esa ronda y deberá desbloquearlos en la siguiente. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
 | RQ028 |El sistema le dará de manera aleatoria un PowerUp inicial. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co |
+
+### Ranking
+| NRO29 | Descripción | Usuarios funcionales | Email |
+|-|-|-|-|
+| RQ030 |El sistema debe mantener el ranking de los jugadores ordenando de manera descendente, colocando al primer puesto con oro, segundo puesto con plata y el tercero con bronce. Los demás los colocará con un color plano. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ031 |El sistema le mostrara al usuario el ranking resaltando su casilla, con su puesto, nombre de usuario y puntuación final. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
