@@ -17,6 +17,11 @@ classDiagram
         class Registro
         class TipoPosicion
         class Color
+        class FacilBot
+        class MedioBot
+        class DificilBot
+        class Apostador 
+        class Comodinero 
     }
 
     namespace gestion {
@@ -57,9 +62,22 @@ classDiagram
         -powerUps: List~PowerUp~
     }
 
-    class Bot {
-        -nivelDificultad: String
-        +ejecutarTurnoBot(): void
+    class Bot
+
+    class FacilBot
+
+    class MedioBot
+
+    class DificilBot
+
+    class Apostador {
+        <<interface>>
+    +decidirApuesta():Apuesta
+    }
+
+    class Comodinero {
+        <<interface>>
+    +decidirUsoPowerUps():powerUp
     }
 
     class Carton {
@@ -72,6 +90,7 @@ classDiagram
         -tipoOrden: String
         -estaBloqueadaGlobal: boolean
         -candadoTachado: boolean
+        -casillas: List~int~
     }
 
     class CasillaRuleta {
@@ -101,6 +120,10 @@ classDiagram
         -estado: String
         -filasCompletadasTotales: int
         -apuestaInicialRealizada: boolean
+        -bot: Bot
+        -jugador: Jugador
+        -turnoActual: Jugador
+        -tiempoPorTurnoSegundos: int
     }
 
     class Ranking {
@@ -124,12 +147,12 @@ classDiagram
         -catalogoGlobal: Stack
     }
 
-    class GenericDAO {
+    class GenericDAO~T~ {
         <<interface>>
-        +crear(): void
-        +obtenerTodos(): List
-        +actualizar(): void
-        +eliminar(): void
+        +crear(objeto: T): void
+        +obtenerTodos(): List~T~
+        +actualizar(objeto: T): void
+        +eliminar(objeto: T): void
     }
 
     class GestionConexiones {
@@ -142,12 +165,13 @@ classDiagram
 
     class GestorPartida {
         +iniciarPartida(): Partida
-        +otorgarComodinInicial(): void
+        +otorgarComodinInicial(jugador:Jugador): void
         +controlarTemporizador(): void
-        +finalizarPartida(): void
-        +configurarBot(): void
+        +finalizarPartida(partida: partida): void
+        +configurarBot(nivelDificultad:String): Bot
         +calcularPuntajeFinal(jugador: Jugador): int
         +evaluarCondicionFin(): void
+        +mostrarGanador(): Jugador
     }
 
     class GestorRuleta {
@@ -157,11 +181,11 @@ classDiagram
     }
 
     class GestorApuesta {
-        +hacerApuesta(apuesta: Apuesta): void
+        +hacerApuesta(apuesta: Apuesta): boolean
         +solicitarApuestaInicial(): Apuesta
-        +validarApuesta(): boolean
+        +validarApuesta(apuesta: Apuesta): boolean
         +calcularPagoDinamico(): int
-        +actualizarSaldo(): void
+        +actualizarSaldo(jugador: Jugador): int
     }
 
     class GestorJugador {
@@ -172,15 +196,16 @@ classDiagram
     class GestorCarton {
         +validarCierreCandado(filaColor: FilaColor): boolean
         +bloquearIzquierda(valor: int): void
-        +validarMarcacion(): boolean
-        +sumarPuntosTotales(): int
-        +marcarFallo(): void
+        +validarMarcacion(jugador: Jugador): boolean
+        +sumarPuntosTotales(jugador: Jugador): int
+        +marcarFallo(jugador: Jugador): boolean
+        +generarFilas(jugador: Jugador): boolean
     }
 
     class GestorTienda {
         +generarOfertaAleatoria(): List~PowerUp~
-        +comprarPowerUp(powerUp: PowerUp): boolean
-        +abrirTienda(): void
+        +comprarPowerUp(): PowerUp
+        +abrirTienda(): Tienda
     }
 
     class TipoPosicion {
@@ -199,7 +224,6 @@ classDiagram
         NEGRO
     }
 
-    %% VISTAS (GUI)
     class VentanaPrincipal {
         +mostrarMenu(): void
         +capturarDatos(): void
@@ -211,12 +235,10 @@ classDiagram
     }
 
     class VentanaResultados {
-        +mostrarGanador(): void
         +mostrarRanking(): void
     }
 
     %% Relaciones
-    Jugador <|-- Bot : hereda
     Jugador "1" *-- "1" Carton : tiene
     Carton "1" *-- "4" FilaColor : contiene
     FilaColor --> Color : utiliza
@@ -229,6 +251,8 @@ classDiagram
     Partida --> Jugador : administra
     Partida --> Ruleta : utiliza
     Partida --> Ranking : actualiza
+    Partida "1" *-- "1" Jugador : tiene
+    Partida "1" *-- "1" Bot : tiene
     Ranking "1" *-- "0..*" Registro : contiene
     Registro --> TipoPosicion : utiliza
     Tienda "1" o-- "3" PowerUp : ofrece
@@ -242,9 +266,19 @@ classDiagram
     GestorPartida ..> GestorTienda : coordina tienda
     GestorPartida ..> GestorRanking : actualiza ranking
     GestorPartida ..> Bot : configura y controla
-    GestorPartida ..> VentanaPrincipal : controla vista
-    GestorPartida ..> VentanaJuego : controla vista
-    GestorPartida ..> VentanaResultados : controla vista
+    Jugador <|-- Bot
+    Bot <|-- FacilBot
+    Bot <|-- MedioBot
+    Bot <|-- DificilBot
+
+    Apostador <|.. MedioBot
+    Comodinero <|.. MedioBot
+
+    Apostador <|.. DificilBot
+    Comodinero <|.. DificilBot
+    GestorPartida <.. VentanaPrincipal : usa
+    GestorPartida <.. VentanaJuego : usa
+    GestorPartida <.. VentanaResultados : usa
 
     GestorRuleta ..> Ruleta : construye y gira
     GestorRuleta ..> CasillaRuleta : utiliza
