@@ -46,7 +46,16 @@
 | RQ028 |El sistema le dará de manera aleatoria un PowerUp inicial. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co |
 
 ### Ranking
-| NRO29 | Descripción | Usuarios funcionales | Email |
+| NRO | Descripción | Usuarios funcionales | Email |
 |-|-|-|-|
-| RQ030 |El sistema debe mantener el ranking de los jugadores ordenando de manera descendente, colocando al primer puesto con oro, segundo puesto con plata y el tercero con bronce. Los demás los colocará con un color plano. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
-| RQ031 |El sistema le mostrara al usuario el ranking resaltando su casilla, con su puesto, nombre de usuario y puntuación final. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ029 |El sistema debe mantener el ranking de los jugadores ordenando de manera descendente, colocando al primer puesto con oro, segundo puesto con plata y el tercero con bronce. Los demás los colocará con un color plano. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ030 |El sistema le mostrara al usuario el ranking resaltando su casilla, con su puesto, nombre de usuario y puntuación final. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+
+### Bot
+| NRO | Descripción | Usuarios funcionales | Email |
+|-|-|-|-|
+| RQ031 |El sistema debe mostrar opciones para que el jugador elija el nivel de dificultad del Bot. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ032 |El sistema deberá permitir que el Bot pueda realizar la mayoría de las acciones que el jugador pueda hacer y cambia dependiendo de la dificulta escogida por el jugador entre mayor sea su dificultad más acciones podrá hacer como (El de usar comodines). | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ033 |El sistema deberá limitar al Bot de la siguiente manera si está en la dificultad fácil impidiendo que pueda usar power-up, y poniéndole fallos de manera aleatoria así facilitándole la partida al jugador.| Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ034 |El sistema deberá limitar al Bot de la siguiente manera si está en la dificultad media limitándolo a que solo pueda usar un power-up.| Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
+| RQ035 |El sistema deberá permitir al Bot si se escoge la dificultad difícil usar hasta 3 power-up y la mayoría de las funciones que pueda hacer el jugador. | Andres Plazas,Yudy Benavides | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
