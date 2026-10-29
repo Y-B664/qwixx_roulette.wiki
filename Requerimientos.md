@@ -1,4 +1,4 @@
-###General
+### General
 | NRO | Descripción | Usuarios funcionales | Email |
 |-|-|-|-|
 | RQ01 | El sistema debe mostrar una pantalla principal con un botón de jugar. Al hacer clic inicia el juego  | Andres Plazas,Yudy Benavides  | andresf-plazasr@unilibre.edu.co ,yudyv-benavidesa@unilibre.edu.co  |
